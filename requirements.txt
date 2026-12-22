@@ -1,0 +1,8 @@
+pytest
+playwright
+pytest-playwright
+pytest-bdd
+pytest-html
+pytest-xdist
+requests
+jsonschema
