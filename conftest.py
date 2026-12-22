@@ -1,3 +1,4 @@
+import os
 import pytest
 from playwright.sync_api import sync_playwright
 from utils.config import AUTOMATIONEXERCISE_BASE_URL
@@ -6,7 +7,8 @@ from utils.config import AUTOMATIONEXERCISE_BASE_URL
 @pytest.fixture(scope="function")
 def page():
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)
+        headless = os.getenv("CI", "false").lower() == "true"
+        browser = p.chromium.launch(headless=headless)
 
         page = browser.new_page()
 
