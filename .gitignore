@@ -21,3 +21,6 @@ logs/
 
 # Environment secrets
 .env
+
+# Generated test reports
+report.html
