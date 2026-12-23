@@ -1,14 +1,13 @@
 def test_browser_cookies(page):
-
-    # Navigate to the application homepage
-    page.goto("https://automationexercise.com/")
+    # Load a local HTML page for cookie testing
+    page.set_content("<html><body><h1>Cookie Testing</h1></body></html>")
 
     # Add a sample cookie to the browser context
     page.context.add_cookies([
         {
             "name": "test_cookie",
             "value": "playwright_demo",
-            "url": "https://automationexercise.com"
+            "url": "http://localhost"
         }
     ])
 
